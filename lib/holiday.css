@@ -13,13 +13,13 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .hol .vtabs button[aria-pressed="true"]{background:var(--sd-sand);color:var(--sd-night)}
 .hol .linkish{color:var(--sd-saffron)}
 .hol .hint{color:var(--sd-mute)}
-.hol section{border-bottom:1px solid var(--sd-line);padding:38px 0}
+.hol section{border-top:0;border-bottom:1px solid var(--sd-line);padding:40px 0}
 .hol section h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:0;border:0;margin:0 0 22px;
-  color:var(--sd-mute);font-size:12px;letter-spacing:.18em}
+  color:var(--sd-mute);font-size:15px;font-weight:500;letter-spacing:0}
 .hol section h2::before{content:none}
 .hol section h2 .it{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(30px,4vw,44px);
   letter-spacing:-.02em;text-transform:none;color:var(--sd-sand)}
-.hol section h2 small{font-size:11px;letter-spacing:.12em;color:var(--sd-saffron)}
+.hol section h2 small{font-size:13px;font-weight:500;color:var(--sd-saffron)}
 /* the woven band: a Sardinian rug's diamonds, in coral, saffron and myrtle on sand */
 .hol .rug{margin:0 -20px;height:22px;background-color:var(--sd-sand);background-size:44px 22px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M11 1l10 10-10 10L1 11z' fill='%23e5533e'/%3E%3Cpath d='M11 6l5 5-5 5-5-5z' fill='%23f8ebd4'/%3E%3Cpath d='M11 9l2 2-2 2-2-2z' fill='%235f2b54'/%3E%3Cpath d='M33 4l7 7-7 7-7-7z' fill='%235f2b54'/%3E%3Cpath d='M33 8l3 3-3 3-3-3z' fill='%23f5ab22'/%3E%3Cpath d='M22 0v22' stroke='%23f5ab22' stroke-width='2'/%3E%3C/svg%3E");
@@ -31,12 +31,35 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
   background:linear-gradient(180deg,#ffd897 0%,#f7a07a 26%,#d97a8c 42%,#3fb7c2 66%,var(--sd-sea) 100%)}
 .sdsun{position:absolute;left:58%;top:70px;width:250px;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,#fff6d6 0 40%,#ffd36e 62%,rgba(255,211,110,0) 71%);animation:sd-glow 6s ease-in-out infinite alternate}
+/* rays: a slow turning wheel of light behind the sun */
+.sdsun::before{content:"";position:absolute;inset:-70%;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(rgba(255,236,170,.32) 0 6deg,rgba(255,236,170,0) 6deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 22%,transparent 68%);mask-image:radial-gradient(circle,#000 22%,transparent 68%);
+  animation:sd-spin 70s linear infinite}
+@keyframes sd-spin{to{transform:rotate(360deg)}}
+/* gulls: three flapping Vs crossing the sky */
+.gulls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gull{position:absolute;top:var(--y);left:-60px;width:var(--w);height:auto;color:#3b2a3f;opacity:.75;
+  animation:sd-fly var(--d) linear infinite;animation-delay:var(--dl)}
+.gull path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  transform-origin:12px 8px;animation:sd-flap .9s ease-in-out infinite alternate}
+@keyframes sd-fly{from{transform:translateX(0) translateY(0)}50%{transform:translateX(60vw) translateY(-26px)}to{transform:translateX(125vw) translateY(10px)}}
+@keyframes sd-flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+/* a little sailing boat riding the swell, CTB on the sail */
+.sail{position:absolute;bottom:54px;left:0;width:88px;height:auto;z-index:1;animation:sd-sail 38s linear infinite}
+.sail .hull{animation:sd-rock 2.4s ease-in-out infinite alternate;transform-origin:44px 70px}
+@keyframes sd-sail{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes sd-rock{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(4px)}}
+/* glints on the water */
+.glint{position:absolute;bottom:var(--b);left:var(--x);width:var(--w);height:3px;border-radius:2px;background:#fff;opacity:0;
+  z-index:1;animation:sd-glint 3s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes sd-glint{0%,100%{opacity:0;transform:scaleX(.4)}50%{opacity:.8;transform:scaleX(1)}}
 .isle{position:absolute;right:2%;top:24px;height:calc(100% - 40px);width:auto;max-width:48%;
   filter:drop-shadow(0 0 30px rgba(44,207,203,.9)) drop-shadow(0 18px 30px rgba(2,32,47,.35));animation:sd-float 9s ease-in-out infinite alternate}
 .isle path{fill:var(--sd-granite);stroke:#fff3e6;stroke-width:3}
 .sdcopy{position:relative;z-index:1;max-width:760px}
-.sdtag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(2,32,47,.78);color:var(--sd-sand);
-  font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.sdtag{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(2,32,47,.78);color:var(--sd-sand);
+  font-size:13px;font-weight:500}
 .sdword{margin:14px 0 0;font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;
   font-size:clamp(50px,9.6vw,140px);line-height:.85;letter-spacing:-.04em;color:var(--sd-ink);display:flex;white-space:nowrap}
 .sdword span{display:inline-block;text-shadow:4px 4px 0 var(--sd-coral),9px 9px 0 var(--sd-myrtle);
@@ -48,15 +71,16 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
   color:var(--sd-sand);font-family:var(--display);font-weight:900;font-size:44px;line-height:1;
   box-shadow:0 10px 24px rgba(2,32,47,.4),inset 0 -2px 0 rgba(255,255,255,.08)}
 .clock b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
-.clock span{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sd-night)}
+.clock span{font-size:12px;font-weight:600;color:var(--sd-night)}
 .clocknote{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--sd-night)}
 .sdacts{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .sdacts .linkish{color:var(--sd-night);font-weight:700}
 .sdacts .calnote{flex-basis:100%;margin:0;color:var(--sd-night)}
-.sdbtn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;text-decoration:none;
-  background:var(--sd-night);color:var(--sd-sand);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  box-shadow:0 10px 24px rgba(2,32,47,.35);transition:transform .15s ease}
-.sdbtn:hover{transform:translateY(-2px)}
+.sdbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;
+  background:var(--sd-night);color:var(--sd-sand);font-size:14px;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(2,32,47,.35);transition:background-color .15s ease,transform .12s ease}
+.sdbtn:hover{background:#06324a}
+.sdbtn:active{transform:scale(.98)}
 .sdbtn svg{width:16px;height:16px;color:var(--sd-saffron)}
 .waves{position:absolute;left:0;right:0;bottom:0;height:120px;overflow:hidden;pointer-events:none}
 .waves .wv{position:absolute;left:0;bottom:0;width:200%;height:70px;animation:sd-wave 14s linear infinite}
@@ -81,7 +105,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .jmap .pt text{font-size:19px;font-weight:800;fill:var(--sd-night);dominant-baseline:central;paint-order:stroke;stroke:var(--sd-sand);stroke-width:5px}
 .jmap .plane{fill:var(--sd-myrtle);transform:scale(1.5)}
 .jfacts{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
-.jfacts span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sd-mute)}
+.jfacts span{display:block;font-size:13px;font-weight:500;color:var(--sd-mute)}
 .jfacts b{display:block;margin-top:3px;font-family:var(--display);font-weight:900;font-size:26px;line-height:1.1}
 .jfacts b em{font-family:var(--ui);font-size:15px;font-weight:600;color:var(--sd-saffron)}
 .jfacts small{display:block;color:var(--sd-mute);font-size:12.5px;margin-top:2px}
@@ -89,7 +113,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 /* ---------- the island ---------- */
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chips button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 15px;
+.chips button{display:inline-flex;font-weight:500;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 15px;
   background:rgba(255,250,242,.07);color:var(--sd-ink);box-shadow:inset 0 0 0 1px rgba(255,250,242,.28);font-size:13px;font-weight:600}
 .chips button:hover{background:rgba(255,250,242,.14)}
 .chips button[aria-pressed="true"]{background:var(--sd-sand);color:var(--sd-night);box-shadow:none}
@@ -114,10 +138,10 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .imap .pin.off{opacity:.2}
 .iside{display:grid;gap:18px}
 .spots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
-.spots button{width:100%;display:flex;align-items:center;gap:8px;padding:7px 10px;border:0;border-radius:9px;text-align:left;
-  background:rgba(255,250,242,.05);color:var(--sd-ink);font-size:13px;font-weight:600;transition:background-color .2s ease,opacity .25s ease}
+.spots button{width:100%;display:flex;align-items:center;gap:8px;padding:7px 10px;border:0;border-radius:8px;text-align:left;
+  background:rgba(255,250,242,.05);color:var(--sd-ink);font-size:13px;font-weight:500;transition:background-color .2s ease,opacity .25s ease}
 .spots button:hover{background:rgba(255,250,242,.12)}
-.spots button i{font-style:normal;font-size:11px;font-weight:800;color:var(--sd-saffron);min-width:16px}
+.spots button i{font-style:normal;font-size:11px;font-weight:600;color:var(--sd-saffron);min-width:16px}
 .spots .ki{width:15px;height:15px;color:var(--sd-sea2);flex:0 0 auto}
 .spots button.on{background:var(--sd-coral);color:#fff}
 .spots button.on i,.spots button.on .ki{color:#fff}
@@ -128,7 +152,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
   box-shadow:0 22px 44px rgba(0,0,0,.4);transform:rotate(-1.2deg);animation:sd-card .45s cubic-bezier(.2,.8,.2,1) both;
   background-image:linear-gradient(rgba(95,43,84,.04) 1px,transparent 1px);background-size:100% 26px}
 .pcl{padding:22px 22px 24px;border-right:2px solid rgba(2,32,47,.18)}
-.pck{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+.pck{display:inline-block;font-size:12px;font-weight:600;color:#fff;
   background:var(--sd-sea);padding:3px 9px;border-radius:999px}
 .pcl h3{margin:10px 0 2px;font-family:var(--display);font-style:italic;font-weight:900;font-size:30px;line-height:1}
 .pca{font-size:12.5px;font-weight:700;color:var(--sd-coral)}
@@ -137,9 +161,9 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .stamp{width:84px;height:100px;display:grid;place-items:center;align-content:center;gap:4px;background:var(--sd-sea);color:var(--sd-sand);
   padding:8px;box-shadow:0 0 0 4px #fff;outline:3px dotted rgba(2,32,47,.35);outline-offset:4px;transform:rotate(3deg)}
 .stamp .si{width:40px;height:40px}
-.stamp span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.stamp span{font-size:11px;font-weight:600}
 .postmark{position:absolute;right:84px;top:86px;width:74px;height:74px;border-radius:50%;border:2px solid rgba(229,83,62,.65);
-  display:grid;place-content:center;justify-items:center;color:rgba(229,83,62,.8);font-size:10px;font-weight:800;letter-spacing:.14em;
+  display:grid;place-content:center;justify-items:center;color:rgba(229,83,62,.8);font-size:11px;font-weight:600;
   transform:rotate(-14deg)}
 .addr{width:100%;display:grid;gap:12px}
 .addr i{display:block;height:0;border-bottom:1.5px solid rgba(2,32,47,.3);font-style:italic;font-size:13px;color:#4c5d69;padding-bottom:2px}
@@ -155,10 +179,10 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .day.now{box-shadow:0 0 0 3px var(--sd-saffron),0 14px 30px rgba(0,0,0,.3)}
 .dh{display:flex;align-items:baseline;gap:8px}
 .dh b{font-family:var(--display);font-weight:900;font-size:40px;line-height:.9;color:var(--sd-coral)}
-.dh span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5d6c77}
+.dh span{font-size:13px;font-weight:500;color:#5d6c77}
 .day h3{margin:2px 0 0;font-family:var(--display);font-style:italic;font-weight:900;font-size:22px}
 .day p{margin:0;font-size:14px;line-height:1.45}
-.dsun{display:flex;gap:12px;margin-top:6px;font-size:12px;font-weight:700;color:var(--sd-deep)}
+.dsun{display:flex;gap:12px;margin-top:6px;font-size:12px;font-weight:600;color:var(--sd-deep)}
 .dsun span:last-child{color:var(--sd-coral)}
 
 /* ---------- weather and crew, menu and words ---------- */
@@ -169,7 +193,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .wt{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:end;gap:2px;min-height:150px;padding:14px;
   border-radius:14px;background:rgba(255,250,242,.06);box-shadow:inset 0 0 0 1px var(--sd-line)}
 .wt b{position:relative;z-index:1;font-family:var(--display);font-weight:900;font-size:34px;line-height:1}
-.wt span{position:relative;z-index:1;font-size:11px;font-weight:700;color:var(--sd-mute)}
+.wt span{position:relative;z-index:1;font-size:12px;font-weight:500;color:var(--sd-mute)}
 .wt i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--v) * 100%);opacity:.5}
 .wt.hot i{background:linear-gradient(var(--sd-saffron),var(--sd-coral))}
 .wt.cool i{background:linear-gradient(#7fb6d6,#3e7ea8)}
@@ -187,7 +211,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .cm{display:grid;justify-items:center;gap:3px;width:64px;animation:sd-bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.3s)}
 .cm .cf{display:block;width:46px;height:46px;border-radius:50%;overflow:hidden;background:#2b3444;box-shadow:0 0 0 3px var(--sd-sand)}
 .cm .cf img,.cm .cf svg{display:block;width:100%;height:100%;object-fit:cover}
-.cm b{font-size:11.5px;font-weight:700}
+.cm b{font-size:12px;font-weight:600}
 .menu{position:relative;background:var(--sd-sand);color:var(--sd-night);border-radius:6px;padding:0 24px 22px;overflow:hidden;
   box-shadow:0 22px 44px rgba(0,0,0,.35)}
 .mtop{margin:0 -24px 6px;padding:22px 24px 12px;text-align:center;font-family:var(--display);font-style:italic;font-weight:900;font-size:22px;
@@ -195,7 +219,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
     repeating-linear-gradient(90deg,rgba(229,83,62,.75) 0 12px,transparent 12px 24px),
     repeating-linear-gradient(0deg,rgba(229,83,62,.75) 0 12px,transparent 12px 24px);background-size:100% 14px;background-repeat:no-repeat;
   background-position:top;padding-top:30px}
-.menu h4{margin:18px 0 6px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--sd-coral)}
+.menu h4{margin:18px 0 6px;font-size:13px;font-weight:600;color:var(--sd-coral)}
 .ml{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px dashed rgba(2,32,47,.18)}
 .ml b{font-family:var(--display);font-style:italic;font-weight:900;font-size:18px}
 .ml i{border-bottom:2px dotted rgba(2,32,47,.25);margin-bottom:6px}
@@ -205,7 +229,7 @@ body[data-page="holiday"]::before{height:6px;background:repeating-linear-gradien
 .word .wf,.word .wb{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;padding:12px;border-radius:14px;
   text-align:center;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
 .word .wf{background:var(--sd-myrtle);box-shadow:0 12px 26px rgba(0,0,0,.3)}
-.word .wf i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sd-granite)}
+.word .wf i{font-style:normal;font-size:12px;font-weight:500;color:var(--sd-granite)}
 .word .wf b{font-family:var(--display);font-style:italic;font-weight:900;font-size:21px;line-height:1.1;color:var(--sd-sand)}
 .word .wb{background:var(--sd-sand);color:var(--sd-night);font-size:15px;font-weight:600;transform:rotateY(180deg)}
 .word.flipped .wf{transform:rotateY(-180deg)}
