@@ -135,14 +135,18 @@ body::before{content:"";display:block;height:6px;background:var(--kit);backgroun
 
 /* ---------- results: one chip, three meanings ---------- */
 
-.sc{display:inline-block;min-width:48px;padding:3px 8px;border-radius:6px;text-align:center;font-size:14px;font-weight:600;
-  white-space:nowrap;background:var(--panel-2);color:var(--chalk)}
-.sc.w{background:var(--win-bg);color:var(--win-ink)}
-.sc.l{background:var(--loss-bg);color:var(--loss-ink)}
-.sc.d{background:rgba(238,240,245,.08);color:var(--chalk)}
-.sc.tbd{background:none;font-weight:500;font-size:13px;color:var(--mute)}
-.sc.nxt{background:var(--flood-soft);color:var(--flood);font-weight:600}
-.sc.off{background:none;box-shadow:inset 0 0 0 1px var(--hair-2);color:var(--mute);font-weight:500;font-size:12px}
+.sc{position:relative;z-index:0;display:inline-block;min-width:50px;padding:3px 12px;text-align:center;font-size:14px;font-weight:600;
+  white-space:nowrap;color:#fff}
+.sc::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--sk));background:var(--panel-3)}
+.sc.w::before{background:#2a7f55}
+.sc.l::before{background:#c0433c}
+.sc.d::before{background:#46506a}
+.sc.tbd{font-weight:500;font-size:13px;color:var(--mute)}
+.sc.tbd::before{background:none}
+.sc.nxt{color:var(--jet)}
+.sc.nxt::before{background:var(--flood)}
+.sc.off{color:var(--mute);font-weight:500;font-size:12px}
+.sc.off::before{background:none;box-shadow:inset 0 0 0 1px var(--hair-2)}
 
 .form{display:inline-flex;gap:3px;vertical-align:middle}
 .form i{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;font-style:normal;
@@ -155,7 +159,10 @@ body::before{content:"";display:block;height:6px;background:var(--kit);backgroun
 /* ---------- sections ---------- */
 
 section{padding:32px 0;border-top:1px solid var(--hair)}
-section h2,.h2s{margin:0 0 4px;font-family:var(--ui);font-size:18px;font-weight:600;line-height:1.3;color:var(--chalk)}
+section h2,.h2s{position:relative;z-index:0;display:inline-block;margin:0 0 12px 6px;padding:6px 18px 6px 14px;
+  font-family:var(--ui);font-size:16px;font-weight:600;line-height:1.3;color:#fff}
+section h2::before,.h2s::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--sk));
+  background:linear-gradient(100deg,var(--blue-deep),var(--blue));box-shadow:-5px 0 0 0 var(--jet),-7px 0 0 0 var(--sky)}
 section .hint{color:var(--mute);font-size:13px;margin:0 0 16px;max-width:64ch}
 section .hint b{color:var(--sec);font-weight:600}
 .empty{border:1px dashed var(--hair-2);border-radius:12px;padding:20px;color:var(--mute);font-size:14px}
@@ -397,13 +404,13 @@ section .hint b{color:var(--sec);font-weight:600}
 .cell .dot.ln,.legend i.ln{background:none;box-shadow:inset 0 0 0 1.5px var(--sky);border:0}
 .legend i.on{background:var(--blue)}
 /* goals: a filled disc with the count; assists: a ring with the count */
-.gn,.as{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;
-  font-family:var(--mono);font-size:10px;font-weight:500;line-height:1}
-.gn{background:var(--sky);color:var(--jet)}
-.as{box-shadow:inset 0 0 0 1.5px var(--sky);color:var(--sky)}
-.legend i.gn,.legend i.as{width:16px;height:16px;font-size:9px}
-.legend i.gn{background:var(--sky)}
-.legend i.as{background:none}
+/* goals a ball, assists a boot, a small count when it was more than one */
+.attrow .cell .mark{display:inline-flex;align-items:center;gap:1px}
+.attrow .cell svg{width:17px;height:17px;display:block}
+.attrow .cell .ball,.legend .ball{color:var(--chalk)}
+.attrow .cell .boot,.legend .boot{color:var(--sky)}
+.attrow .cell .n{font-style:normal;font-family:var(--mono);font-size:10px;line-height:1;color:var(--sec)}
+.legend svg{width:15px;height:15px}
 .attrow .pc{font-size:13px;color:var(--sec);text-align:left;font-family:var(--mono)}
 .attdet[hidden]{display:none}
 .attdet{padding:4px 0 16px 40px;border-bottom:1px solid var(--hair);background:var(--panel)}
