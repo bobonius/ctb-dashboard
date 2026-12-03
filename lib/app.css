@@ -70,20 +70,22 @@ body::before{content:"";display:block;height:6px;background:var(--kit);backgroun
 
 /* ---------- the season strip: our matches, one line, swipe to see more ---------- */
 
-.ticker{margin:0 -24px;overflow-x:auto;scrollbar-width:none;background:var(--bg-0);border-bottom:1px solid var(--hair);
-  scroll-snap-type:x proximity}
-.ticker::-webkit-scrollbar{display:none}
-.tk{display:inline-flex;white-space:nowrap;padding:0 16px}
+.ticker{margin:0 -24px;overflow:hidden;background:var(--bg-0);border-bottom:1px solid var(--hair);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tk{display:inline-flex;white-space:nowrap;animation:tk-crawl var(--dur,60s) linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tk-crawl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tk .it{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;padding:10px 12px;
-  font-size:13px;color:var(--sec);scroll-snap-align:start;border-right:1px solid var(--hair)}
-.tk .it:last-child{border-right:0}
+  font-size:13px;color:var(--sec);border-right:1px solid var(--hair)}
 .tk .it i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
 .tk .it b{font-weight:600;color:var(--chalk)}
 .tk .it b.w{color:var(--win-ink)}
 .tk .it b.l{color:var(--loss-ink)}
-.tk .it.nx{color:var(--flood)}
-.tk .it.nx i{color:var(--flood)}
-.tk .it.nx::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--flood);align-self:center}
+.tk .it{position:relative;z-index:0}
+.tk .it.nx{color:var(--jet);font-weight:600}
+.tk .it.nx i{color:var(--jet)}
+.tk .it.nx::before{content:"";position:absolute;inset:5px 4px;z-index:-1;transform:skewX(var(--sk));background:var(--flood)}
 .tk .it.up{color:var(--mute)}
 .tk .it.off{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(122,130,150,.6)}
 .tk .it.off b{color:var(--mute);font-weight:500}
@@ -262,6 +264,7 @@ section .hint b{color:var(--sec);font-weight:600}
 .strip .sub b.x{margin-left:2px}
 .strip .sub.og{padding-left:10px;color:var(--mute)}
 .strip.loan .lbl{color:var(--sky)}
+.xi .strip .lbl{min-width:0;margin-right:4px}
 
 /* the pitch: real turf, the one bit of green */
 .pitch{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:12px;
@@ -451,6 +454,7 @@ section .hint b{color:var(--sec);font-weight:600}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .ticker{overflow-x:auto;scrollbar-width:none}
 }
 
 /* ---------- phones ---------- */
