@@ -115,6 +115,17 @@ body[data-page="social"]{--s-bg:#12131a;--s-bg2:#0b0c10;--s-ink:#f3efe6;--s-mute
 .seat.toast .sf{transform:scale(1.14);box-shadow:0 0 0 3px #2a0a04,0 0 0 5px #fff3c4,0 0 28px 8px rgba(246,210,122,.75)}
 .seat.toast .snm{background:var(--s-gold2);color:var(--s-deep)}
 .rtable.spinning .susan{cursor:progress}
+/* press a face to put them in the spin; with anyone picked, the rest go grey */
+.seat{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.seat:focus-visible .sf{box-shadow:0 0 0 3px #2a0a04,0 0 0 5px #fff}
+.seat.in .sf{box-shadow:0 0 0 3px #2a0a04,0 0 0 5px var(--s-gold2),0 0 18px 4px rgba(246,210,122,.55)}
+.seat.in .snm{background:var(--s-gold2);color:var(--s-deep)}
+.rtable .seat{transition:opacity .25s ease,filter .25s ease}
+.rtable.picking .seat:not(.in){opacity:.38;filter:grayscale(1)}
+.rtable.picking .seat:not(.in):hover{opacity:.7}
+.rtable.spinning .seat{pointer-events:none}
+.spinpick{margin:-6px 0 4px;font-size:14px;color:var(--s-mute)}
+.spinpick b{color:var(--s-gold2);font-weight:600}
 .toast{min-height:32px;margin:18px 0 0;text-align:center;font-size:17px}
 .toast .han{font-size:26px;color:var(--s-gold);vertical-align:-3px}
 .toast b{color:var(--s-gold2)}
