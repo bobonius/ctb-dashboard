@@ -126,9 +126,34 @@ body[data-page="social"]{--s-bg:#12131a;--s-bg2:#0b0c10;--s-ink:#f3efe6;--s-mute
 .rtable.spinning .seat{pointer-events:none}
 .spinpick{margin:-6px 0 4px;font-size:14px;color:var(--s-mute)}
 .spinpick b{color:var(--s-gold2);font-weight:600}
-.toast{min-height:32px;margin:18px 0 0;text-align:center;font-size:17px}
-.toast .han{font-size:26px;color:var(--s-gold);vertical-align:-3px}
-.toast b{color:var(--s-gold2)}
+p.toast{min-height:64px;margin:14px 0 0;text-align:center;font-size:17px}
+p.toast .gb{display:inline-block;font-size:56px;line-height:1;color:var(--s-gold2);
+  text-shadow:0 0 22px rgba(246,210,122,.55);animation:s-stamp .6s .55s cubic-bezier(.2,1.6,.4,1) both}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the reveal, over the lazy susan */
+.cheers{position:absolute;inset:27%;z-index:2;border-radius:50%;pointer-events:none;
+  display:grid;place-items:center;align-content:center;gap:0;
+  background:radial-gradient(circle,rgba(42,3,6,.82) 0 58%,rgba(42,3,6,.6) 68%,rgba(42,3,6,0) 72%);
+  animation:s-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.cheers .who{width:68%;height:auto;overflow:visible;margin-top:6%}
+.cheers .who path,.cheers .who circle{fill:none;stroke:var(--s-gold2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cheers .who .hd,.cheers .who .bd,.cheers .who .arm2{stroke-dasharray:200;stroke-dashoffset:200;animation:s-draw .6s ease-out forwards}
+.cheers .who .cupf{fill:rgba(246,210,122,.15)}
+.cheers .who .liq{fill:#f6d27a;stroke:none}
+.cheers .who .arm{transform-box:view-box;transform-origin:68px 80px;animation:s-raise .7s .35s cubic-bezier(.3,1.5,.5,1) both}
+.cheers .who .clink path{stroke:#fff3c4;stroke-width:3;opacity:0;animation:s-clink .5s 1s ease-out 3 alternate}
+/* sparks over whoever was picked */
+.burst{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;z-index:3;pointer-events:none;
+  color:var(--c);opacity:0;animation:s-burst 1.6s var(--dl) ease-out 2;rotate:var(--r);
+  box-shadow:0 -46px 0 0 currentColor,33px -33px 0 0 currentColor,46px 0 0 0 currentColor,33px 33px 0 0 currentColor,
+    0 46px 0 0 currentColor,-33px 33px 0 0 currentColor,-46px 0 0 0 currentColor,-33px -33px 0 0 currentColor}
+@keyframes s-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes s-draw{to{stroke-dashoffset:0}}
+@keyframes s-raise{from{transform:rotate(70deg)}to{transform:rotate(0)}}
+@keyframes s-clink{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
+@keyframes s-stamp{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@media(max-width:700px){p.toast .gb{font-size:44px}.burst{transform:scale(.7)}}
 
 /* good to know, and what else is coming */
 .know{list-style:none;margin:0;padding:0;display:grid;gap:12px}
