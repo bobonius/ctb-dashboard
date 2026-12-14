@@ -142,7 +142,7 @@ p.toast .gb{display:inline-block;font-size:56px;line-height:1;color:var(--s-gold
   animation:s-gulp 2.4s .6s ease-in-out 2}
 .chug .cf img,.chug .cf svg{display:block;width:100%;height:100%;object-fit:cover}
 /* the arm: comes up from below, brings the cup to the mouth, tips it back, twice */
-.chug .arm{position:absolute;width:80%;right:-12%;bottom:-50%;overflow:visible;z-index:1}
+.chug .arm{position:absolute;width:80%;right:-20%;bottom:-36%;overflow:visible;z-index:1}
 .chug .limb{transform-box:view-box;transform-origin:86px 150px;animation:s-arm 2.4s .25s cubic-bezier(.45,0,.3,1) 2 both}
 .chug .hold{transform-box:view-box;transform-origin:52px 46px;animation:s-tip 2.4s .25s cubic-bezier(.45,0,.3,1) 2 both}
 .chug .sleeve{fill:none;stroke:#0f2a6b;stroke-width:26;stroke-linecap:round}
@@ -153,11 +153,11 @@ p.toast .gb{display:inline-block;font-size:56px;line-height:1;color:var(--s-gold
 .chug .rim{fill:none;stroke:#2d5fa8;stroke-width:3;stroke-linecap:round}
 .chug .liq{fill:#f6d27a;transform-box:fill-box;transform-origin:50% 100%;animation:s-empty 2.4s .25s steps(1) 2 both}
 /* a few drops that splash when the cup tips */
-.chug .drop{position:absolute;left:46%;top:70%;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+.chug .drop{position:absolute;left:54%;top:62%;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
   background:#f6d27a;opacity:0;z-index:2;animation:s-drop 2.4s .25s ease-out 2}
-.chug .d2{left:52%;animation-delay:.32s}.chug .d3{left:40%;animation-delay:.38s}
+.chug .d2{left:60%;animation-delay:.32s}.chug .d3{left:48%;animation-delay:.38s}
 @keyframes s-arm{0%{transform:translate(10px,70px) rotate(18deg);opacity:0}
-  10%{opacity:1}22%,80%{transform:translate(0,0) rotate(-8deg)}40%,62%{transform:translate(-8px,-2px) rotate(-14deg)}
+  10%{opacity:1}22%,80%{transform:translate(0,0) rotate(-8deg)}40%,62%{transform:translate(-2px,-8px) rotate(-14deg)}
   94%{opacity:1}100%{transform:translate(10px,70px) rotate(18deg);opacity:0}}
 @keyframes s-tip{0%,28%{transform:rotate(0)}40%,64%{transform:rotate(-75deg)}76%,100%{transform:rotate(0)}}
 @keyframes s-empty{0%,44%{transform:scaleY(1)}45%,100%{transform:scaleY(0)}}
