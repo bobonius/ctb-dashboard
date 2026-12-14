@@ -34,4 +34,4 @@ fixture_id,squad,goals,assists,clean_sheets,pens_saved,motm,formation,loaned
 75,,,,,,,GK:Bob;CB:Loek;CB:Stefan;LM:Odin;CM:Jesse;RM:Dani;ST:Chris;BENCH:Bastiaan2; Bench:Marlo 
 82,Bob;Stefan;Marlo;Loek;Jesse;Odin;Dani;Twan;Thijs;Tom,Jesse:2;Thijs:1,Thijs:1,,,,GK:Bob;CB:Stefan;CB:Marlo;LM:Loek;CM:Jesse;RM:Odin;ST:Dani;BENCH:Twan;BENCH:Thijs;BENCH:Tom
 89,Twan;Dani;Tom;Odin;Jesse;Marlo;Loek,Jesse:1,Marlo:1,Twan;Dani;Tom;Odin;Jesse;Marlo;Loek,,Marlo,
-98,,,,,,,GK:Bob;CB:Tom;CB:Marlo;LM:Loek;CM:Jesse;RM:Odin;ST:Twan;BENCH:Stefan;BENCH:Chris
+98,,,,,,,GK:Bob;CB:Tom;CB:Marlo;LM:Loek;CM:Jesse;RM:Odin;ST:Twan;BENCH:Stefan;BENCH:Chris;BENCH:Dani
