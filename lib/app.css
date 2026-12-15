@@ -166,7 +166,7 @@ body::before{content:"";display:block;height:6px;background:var(--kit);backgroun
 
 section{padding:32px 0;border-top:1px solid var(--hair)}
 section h2,.h2s{position:relative;z-index:0;display:inline-block;margin:0 0 12px 6px;padding:6px 18px 6px 14px;
-  font-family:var(--ui);font-size:16px;font-weight:600;line-height:1.3;color:#fff}
+  font-family:var(--ui);font-size:16px;font-weight:600;line-height:1.3;color:#fff;white-space:nowrap}
 section h2::before,.h2s::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--sk));
   background:linear-gradient(100deg,var(--blue-deep),var(--blue));box-shadow:-5px 0 0 0 var(--jet),-7px 0 0 0 var(--sky)}
 section .hint{color:var(--mute);font-size:13px;margin:0 0 16px;max-width:64ch}
